@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Tech Mada | Excellence Digitale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #9d50bb;
+            --accent: #ff007a;
+            --dark-bg: #050a18;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #050a18 100%);
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: linear-gradient(var(--primary), var(--secondary));
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(100%, 50%); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 10, 24, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            padding-top: 80px;
+        }
+
+        .hero-content { flex: 1; }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 35px;
+            max-width: 500px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-img img {
+            width: 80%;
+            border-radius: 30px;
+            transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.5);
+            transition: 0.5s;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .hero-img:hover img {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05);
+        }
+
+        /* --- PRICING CARDS --- */
+        .services { padding: 100px 8%; text-align: center; }
+        .services h2 { font-size: 3rem; margin-bottom: 60px; font-family: 'Orbitron'; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 50px 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            opacity: 0; transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.1);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .price { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 25px; }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.5);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floating {
+            0% { transform: perspective(1000px) rotateY(-15deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateY(-15deg) translateY(-20px); }
+            100% { transform: perspective(1000px) rotateY(-15deg) translateY(0px); }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; height: auto; padding-top: 120px; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-img { margin-top: 50px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="blob"></div>
+
+    <nav>
+        <div class="logo">WEB TECH MADA</div>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="renseignement.html">Commander</a></li>
+        </ul>
+        <a href="renseignement.html" class="btn" style="padding: 10px 25px; font-size: 0.8rem;">Contact</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Expert en <span>Digital</span> à Madagascar</h1>
+            <p>Izahay no mpanamboatra tranonkala mifanaraka amin'ny teknolojia farany indrindra ho an'ny fahombiazanao.</p>
+            <a href="#services" class="btn">Exploreo ny Tolotra</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Tech Dashboard">
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>Fidio ny Tolotrao</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <h3>BASIQUE</h3>
+                <div class="price">100.000 Ar</div>
+                <p style="color: #94a3b8; margin-bottom: 30px;">Tonga dia hita amin'ny internet ny asanao amin'ny vidiny mirary.</p>
+                <a href="renseignement.html?plan=Basique" class="btn">Hividy</a>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--primary);">
+                <div style="background: var(--primary); color: black; padding: 5px 15px; border-radius: 20px; font-size: 0.7rem; font-weight: bold; position: absolute; top: 20px; right: 20px;">BEST SELLER</div>
+                <h3>NORMAL</h3>
+                <div class="price">25.0000 Ar</div>
+                <p style="color: #94a3b8; margin-bottom: 30px;">Tetikasa matihanina miaraka amin'ny pejy maromaro sy SEO.</p>
+                <a href="renseignement.html?plan=Normal" class="btn">Hividy</a>
+            </div>
+
+            <div class="card">
+                <h3>PREMIUM</h3>
+                <div class="price">500.000 Ar</div>
+                <p style="color: #94a3b8; margin-bottom: 30px;">Tranonkala matanjaka miaraka amin'ny fitantanana feno.</p>
+                <a href="renseignement.html?plan=Premium" class="btn">Hividy</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; border-top: 1px solid var(--border); color: #64748b;">
+        <p>&copy; 2026 Web Tech Mada. Nataon'ny Mpamorona ho an'ny Mpamorona.</p>
+    </footer>
+
+</body>
+</html>

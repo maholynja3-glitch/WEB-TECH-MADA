@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renseignement - Web Tech Mada</title>
+    <style>
+        :root { --primary: #00d2ff; --secondary: #9d50bb; --dark: #050a18; }
+        body { background: var(--dark); color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .form-card { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); width: 100%; max-width: 500px; backdrop-filter: blur(10px); }
+        h2 { text-align: center; color: var(--primary); margin-bottom: 25px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #94a3b8; }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 20px; background: #1e293b; border: 1px solid #334155; color: white; border-radius: 8px; outline: none; }
+        input:focus { border-color: var(--primary); }
+        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(45deg, var(--primary), var(--secondary)); border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; font-size: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <h2>Andinindininy</h2>
+        
+        <form action="fisaorana.html" method="POST">
+            
+            <label>Anarana feno</label>
+            <input type="text" name="anarana" placeholder="Ohatra: Jean Rakoto" required>
+
+            <label>Laharana finday</label>
+            <input type="tel" name="finday" placeholder="034 XX XXX XX" required>
+
+            <label>Karazana site</label>
+            <select name="type">
+                <option value="Vitrine">Site Vitrine</option>
+                <option value="E-commerce">E-commerce</option>
+                <option value="Portfolio">Portfolio</option>
+            </select>
+
+            <label>Daty tianao hamitana azy</label>
+            <input type="date" name="daty">
+
+            <label>Tolotra nofidinao</label>
+            <select id="plan" name="plan">
+                <option value="Basique">Basique (100.000 Ar)</option>
+                <option value="Normal">Normal (250.000 Ar)</option>
+                <option value="Premium">Premium (500.000 Ar)</option>
+            </select>
+
+            <label>NY ANARANO SUR FACEBOOK</label>
+            <textarea name="details" rows="4" placeholder="ALEFA SUR MP NY DESCRIPTION SITE WEB "></textarea>
+
+            <button type="submit" class="btn-submit"></button>
+        </form>
+    </div>
+
+    <script>
+        // Maka ny tolotra avy amin'ny URL (index.html?plan=Normal)
+        const params = new URLSearchParams(window.location.search);
+        const plan = params.get('plan');
+        if (plan) { document.getElementById('plan').value = plan; }
+    </script>
+</body>
+</html>
